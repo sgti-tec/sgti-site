@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Símbolo da SGTI</title>
+  <desc id="descricao">Duas peças formando um S — peça superior em branco gelo #F8FAFC, peça inferior em teal #00AE9D — com losango mint #00F5D4 no ponto de encontro.</desc>
+  <polygon points="88,4 18,4 4,50 74,50" fill="#F8FAFC"/>
+  <polygon points="12,96 82,96 96,50 26,50" fill="#00AE9D"/>
+  <polygon points="13,50 22,41 31,50 22,59" fill="#00F5D4"/>
+</svg>
