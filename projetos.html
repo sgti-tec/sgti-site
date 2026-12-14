@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projetos — SGTI</title>
+    <meta name="description"
+        content="Conheça os sistemas desenvolvidos pela SGTI: o que cada projeto faz, para quem serve e qual problema resolve.">
+    <link rel="canonical" href="https://sgti.tec.br/projetos.html">
+    <meta name="theme-color" content="#070b10">
+    <style>
+        :root {
+            --bg: #070b10;
+            --bg2: #0b1119;
+            --panel: #0e1622;
+            --ink: #e8edf4;
+            --mut: #93a1b5;
+            --gold: #c9a45c;
+            --gold2: #e6c98a;
+            --line: rgba(201, 164, 92, .22);
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            --serif: Georgia, "Times New Roman", serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(900px 500px at 85% -10%, rgba(201, 164, 92, .12), transparent 60%), var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.55
+        }
+
+        a {
+            color: inherit
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        header {
+            border-bottom: 1px solid var(--line)
+        }
+
+        header .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-top: 16px;
+            padding-bottom: 16px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: .14em
+        }
+
+        .brand i {
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(135deg, var(--gold2), var(--gold));
+            display: block;
+            transform: rotate(45deg);
+            flex: none
+        }
+
+        .brand small {
+            display: block;
+            letter-spacing: .08em;
+            font-weight: 400;
+            color: var(--mut);
+            font-size: 11px
+        }
+
+        .back {
+            color: var(--gold2);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap
+        }
+
+        .back:hover {
+            text-decoration: underline
+        }
+
+        main {
+            padding: 44px 0 8px
+        }
+
+        .kicker {
+            color: var(--gold);
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin: 0 0 10px
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: clamp(32px, 7vw, 52px);
+            line-height: 1.12;
+            margin: 0 0 14px
+        }
+
+        h1 em {
+            color: var(--gold2)
+        }
+
+        .lead {
+            color: var(--mut);
+            max-width: 640px;
+            margin: 0 0 30px;
+            font-size: 17px
+        }
+
+        .index {
+            list-style: none;
+            margin: 0 0 38px;
+            padding: 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .index li {
+            border-bottom: 1px solid var(--line)
+        }
+
+        .index a {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 2px;
+            text-decoration: none
+        }
+
+        .index a:hover {
+            color: var(--gold2)
+        }
+
+        .index span {
+            color: var(--gold)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            padding-bottom: 56px
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--panel), var(--bg2));
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px;
+            scroll-margin-top: 20px
+        }
+
+        .card h2 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 26px;
+            margin: 0 0 10px
+        }
+
+        .card p {
+            margin: 0 0 12px;
+            color: var(--mut)
+        }
+
+        .card .what {
+            color: var(--ink);
+            font-size: 16px
+        }
+
+        .card strong {
+            color: var(--gold2);
+            font-weight: 600
+        }
+
+        .cta {
+            display: inline-block;
+            margin-top: 6px;
+            color: var(--gold2);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .cta:hover {
+            text-decoration: underline
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            color: var(--mut);
+            font-size: 14px
+        }
+
+        footer .wrap {
+            padding-top: 22px;
+            padding-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            justify-content: space-between
+        }
+
+        footer a {
+            color: var(--gold2);
+            text-decoration: none
+        }
+
+        @media(min-width:760px) {
+            .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .index {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                column-gap: 36px
+            }
+
+            main {
+                padding-top: 64px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap"><a class="brand" href="index.html" aria-label="SGTI — voltar ao início"><i
+                    aria-hidden="true"></i><span>SGTI<small>Gestão e Tecnologia Integrada</small></span></a><a
+                class="back" href="index.html">← Voltar ao início</a></div>
+    </header>
+    <main>
+        <div class="wrap">
+            <p class="kicker">Sistemas SGTI</p>
+            <h1>Projetos nascidos de <em>operação real.</em></h1>
+            <p class="lead">Cada sistema abaixo foi construído para resolver um problema concreto de gestão. Conheça o
+                que cada um faz, para quem serve e o que ele organiza.</p>
+            <ul class="index">
+                <li><a href="#nexus">NEXUS SGTI <span>→</span></a></li>
+                <li><a href="#auditone">SGTI AuditOne <span>→</span></a></li>
+                <li><a href="#playsync">SGTI PlaySync <span>→</span></a></li>
+                <li><a href="#academy">SGTI Academy <span>→</span></a></li>
+                <li><a href="#assinaturas">SGTI Assinaturas <span>→</span></a></li>
+                <li><a href="#sga">SGA <span>→</span></a></li>
+                <li><a href="#core">SGTI Core <span>→</span></a></li>
+                <li><a href="#nexo-financas">Nexo Finanças <span>→</span></a></li>
+                <li><a href="#gestao-paroquias">Gestão de Paróquias <span>→</span></a></li>
+                <li><a href="#tarifas-digitais">Tarifas Digitais <span>→</span></a></li>
+                <li><a href="#recrutamento">Plataforma de Recrutamento <span>→</span></a></li>
+            </ul>
+            <div class="grid">
+                <article class="card" id="nexus">
+                    <h2>NEXUS SGTI</h2>
+                    <p class="what">Organiza ativos de TI, estoque, manutenção, contratos e suporte em uma única
+                        plataforma, com histórico de auditoria e identificação de equipamentos por QR Code.</p>
+                    <p><strong>Para quem:</strong> empresas com várias unidades e muitos equipamentos para controlar.
+                    </p>
+                    <p><strong>Problema que resolve:</strong> controles espalhados em planilhas e a falta de
+                        rastreabilidade sobre onde cada ativo está e em que estado se encontra.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20o%20NEXUS%20SGTI."
+                        target="_blank" rel="noopener">Conversar sobre o NEXUS →</a>
+                </article>
+                <article class="card" id="auditone">
+                    <h2>SGTI AuditOne</h2>
+                    <p class="what">Conduz auditorias internas, de qualidade e de conformidade com checklists, registro
+                        de não conformidades, planos de ação, evidências e relatórios.</p>
+                    <p><strong>Para quem:</strong> equipes de qualidade e conformidade que auditam uma ou várias
+                        unidades.</p>
+                    <p><strong>Problema que resolve:</strong> auditorias feitas em papel ou planilha, com achados que
+                        ninguém acompanha até a correção.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20o%20SGTI%20AuditOne."
+                        target="_blank" rel="noopener">Conversar sobre o AuditOne →</a>
+                </article>
+                <article class="card" id="playsync">
+                    <h2>SGTI PlaySync</h2>
+                    <p class="what">Importa, exporta e converte playlists entre serviços de música, remove duplicidades
+                        e mostra estatísticas da biblioteca.</p>
+                    <p><strong>Para quem:</strong> quem usa mais de um serviço de música e quer manter suas listas
+                        organizadas.</p>
+                    <p><strong>Problema que resolve:</strong> refazer playlists manualmente ao trocar de serviço e
+                        conviver com listas duplicadas.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20o%20SGTI%20PlaySync."
+                        target="_blank" rel="noopener">Conversar sobre o PlaySync →</a>
+                </article>
+                <article class="card" id="academy">
+                    <h2>SGTI Academy</h2>
+                    <p class="what">Plataforma de treinamentos corporativos com trilhas de aprendizagem, avaliações,
+                        sessões ao vivo com participação por QR Code e acompanhamento de resultados por setor.</p>
+                    <p><strong>Para quem:</strong> empresas que treinam equipes e precisam comprovar participação e
+                        aproveitamento.</p>
+                    <p><strong>Problema que resolve:</strong> treinamentos sem registro confiável de quem participou e
+                        do que foi aprendido.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20o%20SGTI%20Academy."
+                        target="_blank" rel="noopener">Conversar sobre o Academy →</a>
+                </article>
+                <article class="card" id="assinaturas">
+                    <h2>SGTI Assinaturas</h2>
+                    <p class="what">Gera assinaturas de e-mail padronizadas a partir de modelos administrados de forma
+                        centralizada, com selos e avisos institucionais.</p>
+                    <p><strong>Para quem:</strong> empresas que querem a mesma identidade em todas as mensagens da
+                        equipe.</p>
+                    <p><strong>Problema que resolve:</strong> cada colaborador com uma assinatura diferente,
+                        desatualizada ou fora do padrão da empresa.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20o%20SGTI%20Assinaturas."
+                        target="_blank" rel="noopener">Conversar sobre o Assinaturas →</a>
+                </article>
+                <article class="card" id="sga">
+                    <h2>SGA</h2>
+                    <p class="what">Gerencia filas de atendimento com emissão e chamada de senhas, painel de exibição e
+                        relatórios de tempo de espera e de atendimento.</p>
+                    <p><strong>Para quem:</strong> recepções e centrais com atendimento presencial ao público.</p>
+                    <p><strong>Problema que resolve:</strong> filas sem ordem nem visibilidade, e nenhuma medida do
+                        tempo que cada pessoa espera.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20o%20SGA."
+                        target="_blank" rel="noopener">Conversar sobre o SGA →</a>
+                </article>
+                <article class="card" id="core">
+                    <h2>SGTI Core</h2>
+                    <p class="what">Portal do cliente e gestão do atendimento em um só lugar: chamados, contratos,
+                        documentos e acompanhamento das solicitações.</p>
+                    <p><strong>Para quem:</strong> empresas prestadoras de serviço e seus clientes.</p>
+                    <p><strong>Problema que resolve:</strong> solicitações e documentos espalhados entre e-mails e
+                        mensagens, sem histórico organizado.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20o%20SGTI%20Core."
+                        target="_blank" rel="noopener">Conversar sobre o Core →</a>
+                </article>
+                <article class="card" id="nexo-financas">
+                    <h2>Nexo Finanças</h2>
+                    <p class="what">Controle financeiro com contas a receber, cobranças e visão clara do fluxo de caixa.
+                    </p>
+                    <p><strong>Para quem:</strong> profissionais autônomos e pequenas empresas.</p>
+                    <p><strong>Problema que resolve:</strong> recebíveis esquecidos e falta de visão sobre o que entra e
+                        o que sai.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20o%20Nexo%20Financas."
+                        target="_blank" rel="noopener">Conversar sobre o Nexo Finanças →</a>
+                </article>
+                <article class="card" id="gestao-paroquias">
+                    <h2>Gestão de Paróquias</h2>
+                    <p class="what">Administração paroquial com cadastro de usuários, escalas de missas, comunicados e
+                        encontros de formação.</p>
+                    <p><strong>Para quem:</strong> paróquias e comunidades que organizam pessoas e celebrações.</p>
+                    <p><strong>Problema que resolve:</strong> controles manuais e comunicação dispersa entre equipes e
+                        pastorais.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20a%20Gestao%20de%20Paroquias."
+                        target="_blank" rel="noopener">Conversar sobre a Gestão de Paróquias →</a>
+                </article>
+                <article class="card" id="tarifas-digitais">
+                    <h2>Tarifas Digitais</h2>
+                    <p class="what">Publica tabelas de tarifas e serviços de forma digital, com acesso por QR Code,
+                        documentos de apoio e pesquisa de satisfação.</p>
+                    <p><strong>Para quem:</strong> instituições que atendem clientes ou associados com uma tabela de
+                        serviços.</p>
+                    <p><strong>Problema que resolve:</strong> tabelas impressas que ficam desatualizadas e a dificuldade
+                        de consultar valores no atendimento.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20as%20Tarifas%20Digitais."
+                        target="_blank" rel="noopener">Conversar sobre as Tarifas Digitais →</a>
+                </article>
+                <article class="card" id="recrutamento">
+                    <h2>Plataforma de Recrutamento</h2>
+                    <p class="what">Publica vagas, recebe candidaturas com currículo e organiza a triagem por status,
+                        com área do candidato e do recrutador.</p>
+                    <p><strong>Para quem:</strong> agências de emprego e equipes de recrutamento.</p>
+                    <p><strong>Problema que resolve:</strong> currículos perdidos em caixas de e-mail e triagem sem
+                        acompanhamento.</p><a class="cta"
+                        href="https://wa.me/5531984390045?text=Ola%2C%20SGTI.%20Quero%20conhecer%20a%20Plataforma%20de%20Recrutamento."
+                        target="_blank" rel="noopener">Conversar sobre a Plataforma de Recrutamento →</a>
+                </article>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap"><span>SGTI — Gestão e Tecnologia Integrada</span><a href="index.html">Voltar ao início</a>
+        </div>
+    </footer>
+</body>
+
+</html>
