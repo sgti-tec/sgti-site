@@ -320,6 +320,77 @@ header{background:rgba(9,11,14,.92);backdrop-filter:blur(14px);-webkit-backdrop-
 }
 @media(max-width:640px){html{scroll-padding-top:84px}header{padding-top:12px;padding-bottom:12px}.scene{padding-top:104px}#hero{padding-top:112px}}
 </style>
+
+<style id="mobile-uso-2026-12-15">
+/* uso real: sem cena presa, sem conteudo escondido esperando animacao */
+html{scroll-snap-type:none!important;scroll-padding-top:84px}
+body{overflow-x:hidden}
+.scene{min-height:auto!important;scroll-snap-align:none;overflow:visible;justify-content:flex-start;padding:72px var(--pad)}
+.rv,.ticket{opacity:1!important;transform:none!important;transition:none!important}
+#hero{min-height:auto!important;padding-top:118px;padding-bottom:64px;overflow:hidden}
+#hero h1 .swap{min-height:1.08em}
+#hero h1 .swap span{transition:opacity .25s ease}
+#hero h1 .swap span.out,#hero h1 .swap span.pre{opacity:0;transform:none}
+.pause-anim{position:relative;z-index:3;margin-top:22px;min-height:44px;padding:10px 16px;border:1px solid rgba(248,250,252,.45);border-radius:4px;background:rgba(9,11,14,.65);color:var(--text);font-weight:700}
+body.anim-paused *,body.anim-paused *::before,body.anim-paused *::after{animation-play-state:paused!important;transition:none!important}
+#dots{gap:2px}
+#dots button{width:48px;height:48px;position:relative}
+#dots i{width:10px;height:10px}
+#dots button.on i{height:10px;border-radius:50%;outline:2px solid var(--mint);outline-offset:3px}
+#dots .dot-label{position:absolute;right:52px;white-space:nowrap;background:#12161E;color:var(--text);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:13px;opacity:0;pointer-events:none}
+#dots button:hover .dot-label,#dots button:focus-visible .dot-label{opacity:1}
+#frentes{padding:72px 0 0;overflow:hidden}
+.frente-bg::after{background:linear-gradient(180deg,rgba(9,11,14,.86),rgba(9,11,14,.55) 45%,rgba(9,11,14,.96))}
+.frentes-head{margin-bottom:24px}
+.frente-desc{min-height:0;margin-bottom:28px}
+.frente-desc p{color:#F2F5F8;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.frente-menu{margin-top:0;background:rgba(9,11,14,.88)}
+.frente-btn{min-height:96px}
+.frente-btn .name{color:#C9D1DB}
+.frente-btn.on .name{color:#fff}
+.cards{user-select:none;-webkit-user-select:none;scroll-snap-type:x proximity;padding-right:calc(var(--pad) + 24px);scroll-padding-left:var(--pad)}
+.card{user-select:none;-webkit-user-select:none}
+.sistemas-note .drag-hint{font-size:14px;letter-spacing:.08em;color:var(--text);font-weight:700}
+.steps::after{width:100%!important}
+.step::before{background:var(--mint)!important}
+.contact-form [aria-invalid="true"]{border-color:#FF8A75!important;box-shadow:0 0 0 2px rgba(255,138,117,.25)}
+.field-error{color:#FFB4A3;font-size:14px;margin-top:6px;min-height:1.2em}
+@media(max-width:900px){
+ header{padding:10px 14px;gap:8px}
+ .logo{gap:8px;min-height:44px}.logo svg{width:32px;height:32px}.logo-name{font-size:17px}.logo-sub{display:none}
+ .top-actions{gap:6px}.client-top,.cta-top{min-height:44px;padding:10px 10px;font-size:12px;white-space:normal;text-align:center;line-height:1.15}
+ #dots,#glow,#dust,.swipe-hint{display:none!important}
+ .scene{padding:56px 20px}
+ #hero{padding:104px 20px 56px;background:#090B0E}
+ .hero-media video{display:none!important}
+ .hero-poster{opacity:.72}
+ .hero-media::after{background:linear-gradient(180deg,rgba(9,11,14,.78),rgba(9,11,14,.62) 55%,rgba(9,11,14,.94))}
+ #hero h1{font-size:clamp(40px,11.5vw,56px)}
+ .hero-place{margin-bottom:18px}.hero-line{margin-top:20px}.hero-actions{margin-top:28px;gap:10px}
+ .hero-actions .btn{width:100%;min-height:54px}
+ #frentes{padding:56px 0 0}
+ .frentes-head,.frente-desc{padding-left:20px;padding-right:20px}
+ .frente-menu{grid-template-columns:1fr 1fr}
+ .frente-btn{min-height:88px;padding:18px}
+ .core-grid{gap:28px}
+ .portal-body{min-height:0}
+ .ticket{opacity:1!important}
+ #sistemas{padding:56px 0}
+ .sistemas-head,.sistemas-note{padding-left:20px;padding-right:20px}
+ .cards{padding-left:20px;padding-right:44px;margin-top:28px}
+ .card{flex-basis:min(320px,82vw);min-height:260px}
+ .steps{grid-template-columns:1fr;gap:28px;margin-top:36px}
+ .step{padding-top:0}
+ #contato{padding:56px 20px 40px}
+ #contato h2{font-size:clamp(40px,11vw,56px)}
+ .contact-rows{margin-top:32px}
+ .contact-rows a{min-height:64px;padding:18px 2px}
+ .contact-form{grid-template-columns:1fr;margin-top:28px;gap:14px}
+ .contact-form button{width:100%;min-height:56px}
+ .foot{margin-top:36px}
+}
+@media(max-width:380px){.client-top,.cta-top{font-size:11px;padding:9px 7px}.logo-name{display:block;font-size:15px}}
+</style>
 </head>
 <body>
 
@@ -701,5 +772,25 @@ header{background:rgba(9,11,14,.92);backdrop-filter:blur(14px);-webkit-backdrop-
   }
 })();
 </script>
-<script>(function(){var form=document.getElementById('contact-form');if(!form)return;var status=document.getElementById('form-status');var btn=document.getElementById('cf-submit');form.addEventListener('submit',function(ev){ev.preventDefault();var data={nome:form.nome.value.trim(),email:form.email.value.trim(),empresa:form.empresa.value.trim(),telefone:form.telefone.value.trim(),mensagem:form.mensagem.value.trim(),website:form.website.value};if(!data.nome||!data.email||!data.mensagem){status.textContent='Preencha nome, e-mail e mensagem para enviar.';status.className='form-status err';return;}btn.disabled=true;btn.textContent='Enviando...';status.textContent='';status.className='form-status';fetch('/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||'falha');return j;});}).then(function(){form.reset();status.textContent='Recebido. Obrigado! Retornaremos pelo e-mail informado.';status.className='form-status ok';}).catch(function(){status.textContent='Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp (31) 98439-0045.';status.className='form-status err';}).then(function(){btn.disabled=false;btn.textContent='Solicitar proposta →';});});})();</script><script>(function(){var v=document.getElementById('heroVideo');if(!v)return;var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;var save=navigator.connection&&navigator.connection.saveData;if(reduced||save){v.removeAttribute('autoplay');v.pause();v.style.display='none';return;}v.muted=true;v.playsInline=true;function play(){var p=v.play();if(p)p.catch(function(){v.style.display='none';});}v.addEventListener('playing',function(){v.classList.add('playing');});v.addEventListener('error',function(){v.style.display='none';},true);document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else play();});play();})();</script></body>
+<script>(function(){var form=document.getElementById('contact-form');if(!form)return;var status=document.getElementById('form-status');var btn=document.getElementById('cf-submit');form.addEventListener('submit',function(ev){ev.preventDefault();var data={nome:form.nome.value.trim(),email:form.email.value.trim(),empresa:form.empresa.value.trim(),telefone:form.telefone.value.trim(),mensagem:form.mensagem.value.trim(),website:form.website.value};if(!data.nome||!data.email||!data.mensagem){status.textContent='Preencha nome, e-mail e mensagem para enviar.';status.className='form-status err';return;}btn.disabled=true;btn.textContent='Enviando...';status.textContent='';status.className='form-status';fetch('/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||'falha');return j;});}).then(function(){form.reset();status.textContent='Recebido. Obrigado! Retornaremos pelo e-mail informado.';status.className='form-status ok';}).catch(function(){status.textContent='Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp (31) 98439-0045.';status.className='form-status err';}).then(function(){btn.disabled=false;btn.textContent='Solicitar proposta →';});});})();</script><script>(function(){var v=document.getElementById('heroVideo');if(!v)return;var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;var save=navigator.connection&&navigator.connection.saveData;if(reduced||save){v.removeAttribute('autoplay');v.pause();v.style.display='none';return;}v.muted=true;v.playsInline=true;function play(){var p=v.play();if(p)p.catch(function(){v.style.display='none';});}v.addEventListener('playing',function(){v.classList.add('playing');});v.addEventListener('error',function(){v.style.display='none';},true);document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else play();});play();})();</script>
+<script>
+(function(){
+ var hero=document.querySelector('.hero-actions');
+ if(hero&&!document.getElementById('pauseAnim')){
+  var b=document.createElement('button');b.id='pauseAnim';b.type='button';b.className='pause-anim';b.textContent='Pausar animações';b.setAttribute('aria-pressed','false');
+  hero.parentNode.insertBefore(b,hero.nextSibling);
+  b.addEventListener('click',function(){var p=document.body.classList.toggle('anim-paused');b.textContent=p?'Retomar animações':'Pausar animações';b.setAttribute('aria-pressed',p?'true':'false');var v=document.getElementById('heroVideo');if(v){if(p)v.pause();else if(innerWidth>900)v.play().catch(function(){});}});
+ }
+ document.querySelectorAll('#dots button').forEach(function(d){var s=document.createElement('span');s.className='dot-label';s.textContent=d.getAttribute('aria-label');d.appendChild(s);});
+ var form=document.getElementById('contact-form');
+ if(form){form.addEventListener('submit',function(ev){
+   var fields=[['cf-nome',function(v){return v.trim().length>=2;},'Informe seu nome.'],['cf-email',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());},'Informe um e-mail válido, como nome@empresa.com.br.'],['cf-mensagem',function(v){return v.trim().length>=5;},'Conte um pouco como podemos ajudar.']];
+   var first=null;
+   fields.forEach(function(f){var el=document.getElementById(f[0]);var err=document.getElementById(f[0]+'-erro');if(!err){err=document.createElement('p');err.id=f[0]+'-erro';err.className='field-error';el.parentNode.appendChild(err);}var ok=f[1](el.value);el.setAttribute('aria-invalid',ok?'false':'true');el.setAttribute('aria-describedby',err.id);err.textContent=ok?'':f[2];if(!ok&&!first)first=el;});
+   if(first){ev.preventDefault();ev.stopImmediatePropagation();var st=document.getElementById('form-status');st.textContent='Confira os campos destacados e tente de novo.';st.className='form-status err';first.focus({preventScroll:false});first.scrollIntoView({block:'center',behavior:'smooth'});}
+ },true);
+ form.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true'){e.target.setAttribute('aria-invalid','false');var err=document.getElementById(e.target.id+'-erro');if(err)err.textContent='';}});}
+})();
+</script>
+</body>
 </html>
