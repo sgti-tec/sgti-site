@@ -410,6 +410,15 @@ html[data-theme="dark"] .logo-top{fill:#F2F7F7}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;filter:none}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 @media(max-width:640px){html{scroll-padding-top:82px}.hero h1 .hl{white-space:normal}}
+
+/* projetos animados */
+.proj{transition:transform .45s cubic-bezier(.2,.9,.25,1.2),box-shadow .35s,border-color .35s}
+.proj:hover,.proj:active{transform:translateY(-6px) scale(1.015);border-color:var(--brand,#00AE9D)}
+.proj .arrow{transition:transform .35s}
+.proj:hover .arrow,.proj:active .arrow{transform:translateX(6px)}
+.proj-list .proj:nth-child(odd){animation:projFloat 5.5s ease-in-out infinite}
+.proj-list .proj:nth-child(even){animation:projFloat 6.5s ease-in-out -2s infinite}
+@keyframes projFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
 </style>
 <style>
 /* === cards vivos: flutuantes + demais cards (pedido Bruno) === */
@@ -833,7 +842,7 @@ html[data-theme="dark"] .hero-bg .orb{background:radial-gradient(circle,rgba(0,2
       <div class="sec-head rv">
         <p class="kicker">Projetos</p>
         <h2>Sistemas criados para <span class="hl">problema de verdade.</span></h2>
-        <p>Governança, auditoria, telas corporativas, treinamento e filas. Cada sistema nasceu de uma dor real de operação.</p>
+        <p>Governança, auditoria, telas corporativas, treinamento, filas e assinaturas. Cada sistema nasceu de uma dor real de operação.</p>
       </div>
       <div class="proj-list">
         <div class="proj rv"><h3>SGTI <em>NEXUS</em></h3><p>Plataforma de governança de TI para organizar o setor, os ativos e as decisões.</p><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></span></div>
@@ -841,8 +850,9 @@ html[data-theme="dark"] .hero-bg .orb{background:radial-gradient(circle,rgba(0,2
         <div class="proj rv"><h3>SGTI <em>PlaySync</em></h3><p>Conteúdo corporativo nas telas da empresa, gerenciado num único local.</p><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></span></div>
         <div class="proj rv"><h3>SGTI <em>Academy</em></h3><p>Plataforma de treinamento corporativo para capacitar a equipe sem sair da empresa.</p><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></span></div>
         <div class="proj rv"><h3>SGTI <em>BNDU</em></h3><p>Gestão de bens móveis e imóveis, com folders e relatórios analíticos.</p><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></span></div>
-        <div class="proj rv"><h3>SGTI <em>SGA</em></h3><p>Totem de senhas, painel de chamada e gestão de filas para atendimento organizado.</p><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    </div>
+        <div class="proj rv"><h3>SGTI <em>SGA</em></h3><p>Totem de senhas, painel de chamada e gestão de filas para atendimento organizado.</p><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></span></div>
+        <div class="proj rv"><h3>SGTI <em>Assinaturas</em></h3><p>Assinatura e controle de documentos da empresa, sem papel perdido no caminho.</p><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></span></div>
+      </div>
   </section>
 
   <!-- CONTATO -->
