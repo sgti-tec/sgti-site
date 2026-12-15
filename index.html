@@ -99,6 +99,10 @@ html[data-theme="dark"] .theme-knob .moon{opacity:1;transform:rotate(0) scale(1)
 .btn-nav{min-height:48px;padding:11px 22px;border-radius:14px;font-size:15px}
 .burger{display:none;width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line2);background:var(--surface);cursor:pointer;place-items:center;color:var(--ink)}
 .burger svg{width:23px;height:23px}
+.client-btn{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;border:1.5px solid var(--line2);background:var(--surface);color:var(--teal);text-decoration:none;transition:border-color .3s,background .3s,transform .2s,box-shadow .3s}
+.client-btn svg{width:24px;height:24px}
+.client-btn:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.client-btn:active{transform:scale(.94)}
 .mobile-menu{display:none;border-top:1px solid var(--line);padding:14px 0 20px}
 .mobile-menu.open{display:block;animation:menuIn .35s cubic-bezier(.22,1,.36,1)}
 @keyframes menuIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
@@ -338,6 +342,8 @@ html[data-theme="dark"] .test-note{color:var(--mint)}
   .btn-nav{display:none}
   .theme-btn{padding:5px 11px 5px 6px;min-height:46px;font-size:13px;gap:7px}
   .theme-label{min-width:38px}
+  .nav-actions{gap:7px}
+  .client-btn,.burger{width:46px;height:46px;border-radius:13px}
   .hero{padding:116px 0 66px}
   .hero h1{font-size:39px}
   .hero .lead{font-size:17.5px}
@@ -368,6 +374,20 @@ html[data-theme="dark"] .test-note{color:var(--mint)}
   form.card{padding:26px 20px}
   .core-feat{padding:16px 14px}
   .foot nav{margin-left:0}
+}
+@media(max-width:430px){
+  .nav{gap:6px}
+  .brand{gap:7px}
+  .brand svg{width:30px;height:30px}
+  .brand .name{font-size:19px}
+  .theme-btn{padding:5px 8px 5px 5px;gap:5px}
+  .theme-track{width:40px}
+  html[data-theme="dark"] .theme-knob{transform:translateX(12px)}
+  .theme-label{min-width:34px;font-size:12.5px}
+  .client-btn,.burger{width:44px;height:44px}
+}
+@media(max-width:350px){
+  .theme-label{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -579,10 +599,13 @@ html[data-theme="dark"] .hero-bg .orb{background:radial-gradient(circle,rgba(0,2
         </span>
         <span class="theme-label" id="themeLabel">Claro</span>
       </button>
+      <a class="client-btn" href="https://core.sgti.tec.br/login" aria-label="Área do cliente" title="Área do cliente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.4-5 7-5s6.2 1.6 7 5"/></svg>
+      </a>
       <a class="btn btn-primary btn-nav" href="#contato">Falar com a SGTI
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg>
       </a>
-      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
     </div>
@@ -1008,15 +1031,41 @@ html[data-theme="dark"] .hero-bg .orb{background:radial-gradient(circle,rgba(0,2
   });
   setTimeout(function(){themeBtn.classList.remove("hint")},4200);
 
-  /* mobile menu */
-  var burger=document.getElementById("burger"),menu=document.getElementById("mobileMenu");
-  burger.addEventListener("click",function(){
-    var open=menu.classList.toggle("open");
+  /* mobile menu: recolhe ao navegar, rolar ou tocar fora */
+  var burger=document.getElementById("burger"),menu=document.getElementById("mobileMenu"),
+      headerEl=document.getElementById("header"),menuOpenY=0;
+  function setMenu(open){
+    menu.classList.toggle("open",open);
     burger.setAttribute("aria-expanded",open?"true":"false");
     burger.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
+    if(open)menuOpenY=window.scrollY||0;
+  }
+  function closeMenu(){if(menu.classList.contains("open"))setMenu(false);}
+  burger.addEventListener("click",function(){
+    setMenu(!menu.classList.contains("open"));
   });
   menu.addEventListener("click",function(e){
-    if(e.target.closest("a")){menu.classList.remove("open");burger.setAttribute("aria-expanded","false");}
+    if(e.target.closest("a"))closeMenu();
+  });
+  document.addEventListener("pointerdown",function(e){
+    if(menu.classList.contains("open")&&!headerEl.contains(e.target))closeMenu();
+  },{passive:true});
+  document.addEventListener("click",function(e){
+    if(menu.classList.contains("open")&&e.target.closest("a"))closeMenu();
+  });
+  window.addEventListener("scroll",function(){
+    if(menu.classList.contains("open")&&Math.abs((window.scrollY||0)-menuOpenY)>4)closeMenu();
+  },{passive:true});
+  ["touchmove","wheel"].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      if(menu.classList.contains("open")&&!headerEl.contains(e.target))closeMenu();
+    },{passive:true});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&menu.classList.contains("open")){closeMenu();burger.focus();}
+  });
+  window.addEventListener("resize",function(){
+    if(window.innerWidth>1020)closeMenu();
   });
 
   /* marquee duplicate for loop */
