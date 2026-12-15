@@ -304,6 +304,21 @@ header{background:linear-gradient(180deg,rgba(9,11,14,.88),rgba(9,11,14,0))}
  .contact-form button{width:100%;justify-self:stretch;min-height:56px}
 }
 @media(max-width:400px){.client-top,.cta-top{padding:12px 9px;font-size:11.5px}.logo-name{display:none}}
+
+/* correções 2026-12-15: cabeçalho, contato largo */
+html{scroll-padding-top:96px}
+header{background:rgba(9,11,14,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(248,250,252,.12);padding-top:14px;padding-bottom:14px}
+.scene{padding-top:120px}
+#hero{padding-top:128px}
+@media(min-width:1100px){
+ #contato{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,.9fr);column-gap:clamp(48px,6vw,96px);align-content:center}
+ #contato .scene-tag,#contato h2{grid-column:1}
+ #contato .contact-rows{grid-column:1;max-width:none;width:100%}
+ #contato .contact-form{grid-column:2;grid-row:1/span 3;align-self:center;max-width:none;width:100%;margin-top:0;background:rgba(18,22,30,.72);border:1px solid rgba(248,250,252,.12);border-radius:10px;padding:28px}
+ #contato .foot{grid-column:1/-1;max-width:none;width:100%}
+ #contato h2{font-size:clamp(52px,5.4vw,84px)}
+}
+@media(max-width:640px){html{scroll-padding-top:84px}header{padding-top:12px;padding-bottom:12px}.scene{padding-top:104px}#hero{padding-top:112px}}
 </style>
 </head>
 <body>
