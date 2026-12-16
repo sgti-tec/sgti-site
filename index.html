@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>/* tema: claro por padrao, segue escolha salva */try{var _t=localStorage.getItem("sgti-theme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 8 104 104'%3E%3Cpolygon points='24,24 84,24 96,36 96,42 42,42 42,51 56,51 56,69 24,69' fill='%2317202A'/%3E%3Cpolygon points='64,51 96,51 96,96 36,96 24,84 24,78 78,78 78,69 64,69' fill='%2300AE9D'/%3E%3Cpolygon points='60,52 68,60 60,68 52,60' fill='%2300F5D4'/%3E%3C/svg%3E">
 <title>SGTI — Tecnologia cuidada de ponta a ponta</title>
 <meta name="description" content="Infraestrutura, segurança, sistemas e automação para a sua empresa, com canal direto e o SGTI Core para acompanhar tudo.">
@@ -1187,6 +1189,7 @@ html[data-theme="dark"] .proj-dialog h3 em{color:var(--mint)}
   var themeLabel=document.getElementById("themeLabel");
   function setTheme(t){
     root.setAttribute("data-theme",t);
+    try{localStorage.setItem("sgti-theme",t)}catch(e){}
     var dark=t==="dark";
     themeLabel.textContent=dark?"Escuro":"Claro";
     themeBtn.setAttribute("aria-pressed",dark?"true":"false");
@@ -1196,6 +1199,7 @@ html[data-theme="dark"] .proj-dialog h3 em{color:var(--mint)}
     themeBtn.classList.remove("hint");
     setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");
   });
+  setTheme(root.getAttribute("data-theme")==="dark"?"dark":"light");
   setTimeout(function(){themeBtn.classList.remove("hint")},4200);
 
   /* mobile menu: recolhe ao navegar, rolar ou tocar fora */
