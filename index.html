@@ -783,6 +783,20 @@ html[data-theme="dark"] .steps.seq .step.lit h3{color:var(--mint)}
 /* Como funciona no escuro: numero aceso branco bem legivel */
 html[data-theme="dark"] .steps.seq .step.lit .num{color:#FFFFFF!important;background:linear-gradient(135deg,#00897B,#00695C);text-shadow:0 1px 3px rgba(0,0,0,.45);border-color:rgba(0,245,212,.65)}
 html[data-theme="dark"] .steps.seq .step:not(.lit) .num{color:#E6FFFA}
+html[data-theme="dark"] .steps.seq .steps-line i{background:linear-gradient(90deg,#00AE9D,#00F5D4);box-shadow:0 0 12px rgba(0,245,212,.8)}
+</style>
+<style id="proj-spotlight-2026-12-16">
+/* Projetos: destaque rotativo elegante, um card por vez */
+.proj{transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s ease,border-color .45s ease,background .55s ease}
+.proj.spotlight{transform:translateY(-7px);border-color:rgba(0,174,157,.65);background:linear-gradient(155deg,rgba(0,174,157,.10),var(--surface) 58%);box-shadow:0 28px 50px -26px rgba(0,120,108,.55),0 0 0 1px rgba(0,174,157,.18)}
+html[data-theme="dark"] .proj.spotlight{background:linear-gradient(155deg,rgba(0,245,212,.10),var(--surface) 58%);box-shadow:0 28px 50px -24px rgba(0,245,212,.28),0 0 0 1px rgba(0,245,212,.22)}
+.proj.spotlight::after{transform:scaleX(1)}
+.proj.spotlight .arrow{background:var(--teal);border-color:transparent;color:#fff;transform:rotate(-38deg)}
+.proj-list.expanded .proj.spotlight{animation:none!important}
+.proj-progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--mint));border-radius:0 3px 3px 0;pointer-events:none}
+.proj.spotlight .proj-progress{animation:projProgress var(--proj-delay,3000ms) linear forwards}
+.proj-list.proj-paused .proj.spotlight .proj-progress{animation-play-state:paused}
+@keyframes projProgress{from{width:0}to{width:100%}}
 </style>
 </head>
 <body>
@@ -1648,6 +1662,79 @@ html[data-theme="dark"] .steps.seq .step:not(.lit) .num{color:#E6FFFA}
     },{threshold:[0,.25,.5]});
     io.observe(steps);
   }else{light(items.length-1);}
+})();
+</script>
+<script>
+/* Projetos: destaque rotativo suave entre os cards visiveis.
+   Comeca ao rolar ate a secao, pausa no mouse/teclado/modal. */
+(function(){
+  var section=document.getElementById("projetos");
+  var list=document.getElementById("projList");
+  if(!section||!list)return;
+  var cards=Array.prototype.slice.call(list.querySelectorAll(".proj"));
+  var toggle=document.getElementById("projToggle");
+  var dialog=document.getElementById("projDialog");
+  var DURATION=3000;
+  var idx=0,inView=false,hover=false,focus=false,timer=null;
+  cards.forEach(function(card){
+    var bar=document.createElement("span");
+    bar.className="proj-progress";bar.setAttribute("aria-hidden","true");
+    card.appendChild(bar);
+  });
+  function visible(){
+    return cards.filter(function(card){return card.offsetParent!==null;});
+  }
+  function blocked(){
+    return !inView||hover||focus||document.hidden||(dialog&&dialog.open);
+  }
+  function show(){
+    var vis=visible();
+    if(!vis.length)return;
+    if(idx>=vis.length)idx=0;
+    cards.forEach(function(card){card.classList.remove("spotlight");});
+    var card=vis[idx];
+    card.style.setProperty("--proj-delay",DURATION+"ms");
+    void card.offsetWidth;
+    card.classList.add("spotlight");
+  }
+  function arm(){
+    clearTimeout(timer);timer=null;
+    list.classList.toggle("proj-paused",blocked());
+    if(blocked())return;
+    show();
+    timer=setTimeout(function(){
+      if(blocked())return;
+      idx=(idx+1)%Math.max(1,visible().length);
+      arm();
+    },DURATION);
+  }
+  list.addEventListener("mouseenter",function(){hover=true;arm();});
+  list.addEventListener("mouseleave",function(){hover=false;arm();});
+  list.addEventListener("focusin",function(e){
+    focus=!!(e.target.closest&&e.target.closest(".proj")&&e.target.matches(":focus-visible"));
+    arm();
+  });
+  list.addEventListener("focusout",function(){
+    setTimeout(function(){focus=list.contains(document.activeElement)&&document.activeElement.matches(":focus-visible");arm();},0);
+  });
+  if(toggle)toggle.addEventListener("click",function(){
+    idx=0;
+    setTimeout(arm,60);
+  });
+  if(dialog){
+    dialog.addEventListener("close",function(){setTimeout(arm,60);});
+    cards.forEach(function(card){card.addEventListener("click",function(){setTimeout(arm,60);});});
+  }
+  document.addEventListener("visibilitychange",arm);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var was=inView;
+        inView=en.isIntersecting;
+        if(inView!==was)arm();
+      });
+    },{threshold:.15}).observe(section);
+  }else{inView=true;arm();}
 })();
 </script>
 </body>
