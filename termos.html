@@ -196,6 +196,21 @@ h1{color:var(--ink)} h1 em{color:#00ae9d}
 .updated{display:inline-flex;background:#e6f7f3;color:#00796c;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:14px}
 h2{color:var(--ink);background:linear-gradient(90deg,rgba(0,174,157,.12),transparent);border-left:4px solid #00ae9d;border-radius:12px;padding:12px 16px;margin-top:36px}
 footer{background:rgba(255,255,255,.7)}
+/* pagina inteira: largura total bem aproveitada, centralizado */
+main{max-width:none!important;width:100%;padding-left:0;padding-right:0}
+main .wrap{width:min(1240px,calc(100% - 64px));max-width:1240px!important;margin-inline:auto}
+header .wrap,footer .wrap{width:min(1240px,100%);max-width:1240px!important;margin-inline:auto}
+@media(min-width:981px){
+ main .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;padding:clamp(36px,4vw,60px)}
+ main .wrap .kicker,main .wrap h1,main .wrap .updated,main .wrap .updated+p{grid-column:1/-1}
+ main .wrap .updated{justify-self:start}
+ main .wrap .updated+p{max-width:92ch;font-size:17px}
+ main .wrap h2{margin-top:28px}
+ main .wrap p,main .wrap ul{max-width:none}
+ .term-sec{min-width:0}
+}
+@media(max-width:980px){main .wrap{width:calc(100% - 40px)}}
+@media(max-width:640px){main .wrap{width:calc(100% - 24px)}}
 @media(prefers-color-scheme:dark){:root{--bg:#090b0e;--ink:#f8fafc;--body:#c3c9d2;--mut:#8a919c;--line:rgba(248,250,252,.14)}header{background:rgba(9,11,14,.86)}main .wrap{background:rgba(18,22,30,.82)}h1 em{color:#00f5d4}.updated{background:rgba(0,174,157,.14);color:#00f5d4}footer{background:transparent}}
 </style>
 </head>
@@ -213,13 +228,13 @@ footer{background:rgba(255,255,255,.7)}
             <p>Esta página explica, em linguagem simples, como o site da SGTI pode ser usado e como tratamos os dados
                 que você envia para nós. Ao navegar pelo site ou enviar o formulário de contato, você concorda com o que
                 está descrito aqui.</p>
-            <h2>1. Sobre este site</h2>
+            <section class="term-sec"><h2>1. Sobre este site</h2>
             <p>O site <a href="https://sgti.tec.br">sgti.tec.br</a> é o canal institucional da SGTI — Gestão e
                 Tecnologia Integrada. Ele apresenta nossos serviços e sistemas e oferece formas de contato. O conteúdo é
                 informativo e pode ser atualizado a qualquer momento, sem aviso prévio. Descrições de sistemas e
                 serviços não substituem uma proposta comercial ou contrato, que são tratados diretamente com cada
-                cliente.</p>
-            <h2>2. Uso do site</h2>
+                cliente.</p></section>
+            <section class="term-sec"><h2>2. Uso do site</h2>
             <ul>
                 <li>Use o site apenas para fins lícitos, como conhecer a SGTI e entrar em contato.</li>
                 <li>Não tente comprometer a segurança, a disponibilidade ou o funcionamento do site, nem acessar áreas
@@ -229,8 +244,8 @@ footer{background:rgba(255,255,255,.7)}
                     uso comercial sem autorização.</li>
                 <li>Links para outros sites ou serviços (por exemplo, WhatsApp e redes sociais) levam a ambientes de
                     terceiros, com regras próprias de uso e privacidade.</li>
-            </ul>
-            <h2>3. Formulário de contato e dados enviados</h2>
+            </ul></section>
+            <section class="term-sec"><h2>3. Formulário de contato e dados enviados</h2>
             <p>Ao enviar o formulário de contato, você nos fornece os dados que preencher: nome, e-mail, empresa,
                 telefone e a mensagem. Também recebemos dados que você enviar pelos canais indicados no site, como o
                 e-mail <a href="mailto:contato@sgti.tec.br">contato@sgti.tec.br</a> e o WhatsApp.</p>
@@ -243,30 +258,30 @@ footer{background:rgba(255,255,255,.7)}
             <p>Não vendemos seus dados e não os usamos para enviar publicidade de terceiros. Compartilhamos informações
                 apenas quando necessário para responder a você, cumprir obrigações legais ou com prestadores que apoiam
                 nossa operação (como hospedagem e e-mail), sempre limitados ao necessário. Envie apenas informações que
-                você pode compartilhar e evite incluir senhas ou dados sensíveis na mensagem.</p>
-            <h2>4. Seus direitos sobre os dados</h2>
+                você pode compartilhar e evite incluir senhas ou dados sensíveis na mensagem.</p></section>
+            <section class="term-sec"><h2>4. Seus direitos sobre os dados</h2>
             <p>Você pode pedir, a qualquer momento, acesso aos dados que enviou, correção de informações incorretas ou a
                 exclusão dos seus dados de contato, escrevendo para <a
                     href="mailto:contato@sgti.tec.br">contato@sgti.tec.br</a>. Guardamos os dados pelo tempo necessário
                 para atender ao contato e cumprir obrigações legais; depois disso, eles são excluídos ou anonimizados.
-            </p>
-            <h2>5. Portal do cliente</h2>
+            </p></section>
+            <section class="term-sec"><h2>5. Portal do cliente</h2>
             <p>Clientes da SGTI podem acessar o portal em <a href="https://core.sgti.tec.br">core.sgti.tec.br</a>, com
                 login próprio. O acesso é pessoal e intransferível: cuide das suas credenciais, não compartilhe sua
                 senha e avise a SGTI se suspeitar de uso indevido da sua conta. Os dados e documentos disponíveis no
-                portal são tratados conforme a relação contratual com cada cliente.</p>
-            <h2>6. Segurança e disponibilidade</h2>
+                portal são tratados conforme a relação contratual com cada cliente.</p></section>
+            <section class="term-sec"><h2>6. Segurança e disponibilidade</h2>
             <p>Trabalhamos para manter o site e o portal seguros e disponíveis, mas nenhum serviço na internet é
                 totalmente livre de falhas. Podemos fazer manutenções e ajustes que causem indisponibilidade temporária.
                 Se você encontrar algum problema de segurança, pedimos que nos avise pelo e-mail <a
-                    href="mailto:contato@sgti.tec.br">contato@sgti.tec.br</a>.</p>
-            <h2>7. Mudanças nestes termos</h2>
+                    href="mailto:contato@sgti.tec.br">contato@sgti.tec.br</a>.</p></section>
+            <section class="term-sec"><h2>7. Mudanças nestes termos</h2>
             <p>Estes termos podem ser atualizados para refletir mudanças no site, nos serviços ou na legislação. A
-                versão válida é sempre a publicada nesta página, com a data de atualização indicada no início.</p>
-            <h2>8. Contato</h2>
+                versão válida é sempre a publicada nesta página, com a data de atualização indicada no início.</p></section>
+            <section class="term-sec"><h2>8. Contato</h2>
             <p>Dúvidas sobre estes termos ou sobre o tratamento dos seus dados podem ser enviadas para <a
-                    href="mailto:contato@sgti.tec.br">contato@sgti.tec.br</a>.</p>
-        </div>
+                    href="mailto:contato@sgti.tec.br">contato@sgti.tec.br</a>.</p></section>
+            </div>
     </main>
     <footer>
         <div class="wrap"><span>SGTI — Gestão e Tecnologia Integrada</span><a href="projetos.html">Projetos</a><a
