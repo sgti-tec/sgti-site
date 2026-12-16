@@ -798,6 +798,36 @@ html[data-theme="dark"] .proj.spotlight{background:linear-gradient(155deg,rgba(0
 .proj-list.proj-paused .proj.spotlight .proj-progress{animation-play-state:paused}
 @keyframes projProgress{from{width:0}to{width:100%}}
 </style>
+<style id="icon-contrast-2026-12-16">
+/* Icones acesos legiveis nos dois temas: claro mantem o verde (mais profundo),
+   escuro icone branco puro sobre verde profundo. Branco sobre o teal claro
+   (#00AE9D) tinha contraste baixo e o icone sumia, como no card ativo do Core. */
+.svc .ic,.float-card .ic,.core-feat.on .ic,.ms-item.on{
+  background:linear-gradient(135deg,#00796B,#005F56);color:#FFFFFF}
+.svc .ic svg,.float-card .ic svg,.core-feat.on .ic svg{stroke-width:2.4}
+html[data-theme="dark"] .svc .ic,html[data-theme="dark"] .float-card .ic,
+html[data-theme="dark"] .core-feat.on .ic,html[data-theme="dark"] .ms-item.on{
+  background:linear-gradient(135deg,#00796B,#004D44);color:#FFFFFF;
+  box-shadow:inset 0 0 0 1px rgba(0,245,212,.45),0 14px 28px -14px rgba(0,245,212,.35)}
+.btn-primary{background:linear-gradient(135deg,#00796B,#005F56);color:#FFFFFF}
+.step:hover .num,.steps.seq .step.lit .num{
+  background:linear-gradient(135deg,#00796B,#005F56);color:#FFFFFF;border-color:transparent}
+html[data-theme="dark"] .step:hover .num,html[data-theme="dark"] .steps.seq .step.lit .num{
+  background:linear-gradient(135deg,#00796B,#004D44);color:#FFFFFF!important;
+  border-color:rgba(0,245,212,.65);text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.proj:hover .arrow,.proj.spotlight .arrow{background:#00695C;border-color:transparent;color:#FFFFFF}
+html[data-theme="dark"] .proj:hover .arrow,html[data-theme="dark"] .proj.spotlight .arrow{
+  background:#00796B;color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,245,212,.5)}
+/* icones pequenos soltos: verde escuro no claro, menta no escuro */
+.client-btn,.mobile-menu a svg,.hero-points svg,.core-note svg,.proj-origin svg{color:var(--teal-dark)}
+html[data-theme="dark"] .client-btn,html[data-theme="dark"] .mobile-menu a svg,
+html[data-theme="dark"] .hero-points svg,html[data-theme="dark"] .core-note svg,
+html[data-theme="dark"] .proj-origin svg{color:var(--mint)}
+.svc li::before{background:var(--teal-dark)}
+html[data-theme="dark"] .svc li::before{background:var(--mint)}
+html[data-theme="dark"] .proj-dialog-close:hover{color:var(--mint)}
+.theme-knob .sun{color:#C77400}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
