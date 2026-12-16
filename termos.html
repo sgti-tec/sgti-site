@@ -181,18 +181,35 @@ p,li{max-width:68ch;line-height:1.75}
 a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:640px){a{min-height:48px}body{overflow-x:hidden}}
 </style>
+<style id="termos-visual-2026-12-16">
+/* barra de rolagem fina e suave, igual ao site, nao regredir */
+html{scrollbar-width:thin;scrollbar-color:#00ae9d52 transparent}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#00ae9d52;border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#00ae9d8c;background-clip:padding-box}
+:root{--bg:#f2faf8;--panel:#fff;--ink:#0b2530;--body:#35505c;--mut:#6b828c;--line:rgba(0,174,157,.18)}
+body{background:radial-gradient(900px 520px at 88% -10%,rgba(0,245,212,.28),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(0,174,157,.12),transparent 60%),var(--bg)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.86);backdrop-filter:blur(14px)}
+.brand{color:var(--ink)} .brand small{color:var(--mut)} a{color:#008f80}
+main .wrap{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,52px);box-shadow:0 24px 60px rgba(0,80,70,.10)}
+h1{color:var(--ink)} h1 em{color:#00ae9d}
+.updated{display:inline-flex;background:#e6f7f3;color:#00796c;border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:14px}
+h2{color:var(--ink);background:linear-gradient(90deg,rgba(0,174,157,.12),transparent);border-left:4px solid #00ae9d;border-radius:12px;padding:12px 16px;margin-top:36px}
+footer{background:rgba(255,255,255,.7)}
+@media(prefers-color-scheme:dark){:root{--bg:#090b0e;--ink:#f8fafc;--body:#c3c9d2;--mut:#8a919c;--line:rgba(248,250,252,.14)}header{background:rgba(9,11,14,.86)}main .wrap{background:rgba(18,22,30,.82)}h1 em{color:#00f5d4}.updated{background:rgba(0,174,157,.14);color:#00f5d4}footer{background:transparent}}
+</style>
 </head>
 
 <body>
     <header>
-        <div class="wrap"><a class="brand" href="index.html" aria-label="SGTI — voltar ao início"><svg viewBox="8 8 104 104" fill="none" aria-hidden="true"><polygon points="24,24 84,24 96,36 96,42 42,42 42,51 56,51 56,69 24,69" fill="#F8FAFC"/><polygon points="64,51 96,51 96,96 36,96 24,84 24,78 78,78 78,69 64,69" fill="#00AE9D"/><polygon points="60,52 68,60 60,68 52,60" fill="#00F5D4"/></svg><span>SGTI<small>Gestão e Tecnologia Integrada</small></span></a><a
+        <div class="wrap"><a class="brand" href="index.html" aria-label="SGTI — voltar ao início"><svg viewBox="8 8 104 104" fill="none" aria-hidden="true"><polygon points="24,24 84,24 96,36 96,42 42,42 42,51 56,51 56,69 24,69" fill="#102A33"/><polygon points="64,51 96,51 96,96 36,96 24,84 24,78 78,78 78,69 64,69" fill="#00AE9D"/><polygon points="60,52 68,60 60,68 52,60" fill="#00F5D4"/></svg><span>SGTI<small>Gestão e Tecnologia Integrada</small></span></a><a
                 class="back" href="index.html">← Voltar ao início</a></div>
     </header>
     <main>
         <div class="wrap">
             <p class="kicker">SGTI</p>
             <h1>Termos de Uso e <em>Privacidade</em></h1>
-            <p class="updated">Última atualização: 14 de dezembro de 2026.</p>
+            <p class="updated">Última atualização: 16 de dezembro de 2026.</p>
             <p>Esta página explica, em linguagem simples, como o site da SGTI pode ser usado e como tratamos os dados
                 que você envia para nós. Ao navegar pelo site ou enviar o formulário de contato, você concorda com o que
                 está descrito aqui.</p>
