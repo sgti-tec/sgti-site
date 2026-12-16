@@ -327,12 +327,17 @@ html[data-theme="dark"] .success .ring{color:var(--mint)}
 .success .btn{width:auto;margin:0 6px 10px}
 
 /* footer */
-footer{padding:56px 0 44px;border-top:1px solid var(--line)}
-.foot{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
-.foot nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.foot nav a{text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink2);padding:11px 13px;border-radius:11px;min-height:44px;display:inline-flex;align-items:center;transition:color .25s,background .25s}
+footer{padding:20px 0 16px;border-top:1px solid var(--line)}
+.foot{display:flex;gap:18px 28px;align-items:center;flex-wrap:wrap}
+.foot .brand .name{font-size:22px}
+.foot-tag{color:var(--muted);font-size:14px}
+.foot nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.foot nav a{text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink2);padding:9px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;transition:color .25s,background .25s}
 .foot nav a:hover{color:var(--ink);background:var(--surface2)}
-.foot-bottom{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:14px}
+.foot-bottom{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:var(--muted);font-size:13.5px}
+.foot-bottom a{color:var(--ink2);font-weight:700;text-decoration:none}
+.foot-bottom a:hover{color:#00AE9D}
+@media(max-width:640px){footer{padding:18px 0 16px}.foot nav{margin-left:0}.foot-bottom{flex-direction:column;align-items:flex-start}}
 @media(max-width:1020px){
   nav.links{display:none}
   .nav-actions{margin-left:auto}
@@ -1087,6 +1092,7 @@ html[data-theme="dark"] .hero-bg .orb{background:radial-gradient(circle,rgba(0,2
         <svg viewBox="8 8 104 104" aria-hidden="true"><polygon class="logo-top" points="24,24 84,24 96,36 96,42 42,42 42,51 56,51 56,69 24,69"/><polygon points="64,51 96,51 96,96 36,96 24,84 24,78 78,78 78,69 64,69" fill="#00AE9D"/><polygon points="60,52 68,60 60,68 52,60" fill="#00F5D4"/></svg>
         <span class="name">SG<em>TI</em></span>
       </a>
+      <span class="foot-tag">Gestão e tecnologia para empresas</span>
       <nav aria-label="Menu do rodapé">
         <a href="#servicos">Serviços</a>
         <a href="#core">SGTI Core</a>
@@ -1096,7 +1102,8 @@ html[data-theme="dark"] .hero-bg .orb{background:radial-gradient(circle,rgba(0,2
       </nav>
     </div>
     <div class="foot-bottom">
-      <span>SGTI · Gestão e tecnologia para empresas · sgti.tec.br</span>
+      <span>© 2026 SGTI · sgti.tec.br</span>
+      <span><a href="mailto:contato@sgti.tec.br">contato@sgti.tec.br</a> · <a href="https://core.sgti.tec.br/login" target="_blank" rel="noopener">Área do cliente</a></span>
     </div>
   </div>
 </footer>
